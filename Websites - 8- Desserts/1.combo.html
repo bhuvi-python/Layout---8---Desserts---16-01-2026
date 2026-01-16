@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desserts – The Dessert House</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Inria+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inria Sans',sans-serif;}
+body{background:#fff;color:#710125;}
+
+/* ---------- HEADER ---------- */
+header{
+ width:100%;
+ background:#FFCCCC;
+ padding:10px 30px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ box-shadow:0px 5px 4px rgba(0,0,0,0.25);
+ margin-bottom: 50px;
+}
+.header-row{
+ width:100%;
+ max-width:1300px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo-block{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+   line-height:1; /* shrink vertical space */
+}
+
+/* remove extra space below image */
+.logo-block img{
+  width:120px;
+  display:block;
+  margin-bottom:-18px; /* pull text up closer */
+}
+
+/* reduce top spacing of title */
+.logo-title{
+  margin-top:0;
+  font-family:'Inknut Antiqua';
+  font-size:22px;
+  font-weight:800;
+  color:#710125;
+}
+
+/* Base reset */
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:60px;
+  align-items:center;
+  margin:0;
+  padding:0;
+}
+
+nav li{
+  font-size:20px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+nav a{
+  font-size:20px;
+  font-weight:700;
+  color:#710125;
+  text-decoration:none;
+  cursor:pointer;
+}
+ nav ul a:hover{
+  color: #D72D52;
+ }
+/* MODALS */
+/* LOGIN BUTTON */
+button{
+ border:1px solid #710125;
+ border-radius:20px;
+ background:white;
+ padding:6px 18px;
+ font-weight:700;
+ cursor:pointer;
+}
+ 
+/* ---------- MODALS ---------- */
+.modal-overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,0.4);
+ display:none;
+ justify-content:center;
+ align-items:center;
+ z-index:1000;
+}
+.modal{
+ width:350px;
+ height:450px;
+ background:#fff;
+ border-radius:20px;
+ padding:25px;
+ position:relative;
+}
+.close{
+ position:absolute;
+ top:15px;
+ right:20px;
+ cursor:pointer;
+ color:#D72D52;
+}
+.modal h2{font-size:32px;margin-bottom:25px}
+.input-box input{
+ width:100%;
+ height:40px;
+ border:none;
+ background:#eaeaea;
+ border-radius:10px;
+ padding:0 14px;
+ font-size:18px;
+ font-weight:700;
+}
+.toggle-link{
+ display:block;
+ text-align:right;
+ margin-top:10px;
+ font-size:18px;
+ font-weight:700;
+ color:#0004ff;
+ text-decoration:underline;
+ cursor:pointer;
+}
+.otp-btn{
+ width:100%;
+ margin-top:25px;
+ height:40px;
+ background:#ffcccc;
+ border:none;
+ border-radius:10px;
+ font-size:20px;
+ font-weight:700;
+ cursor:pointer;
+}
+.terms{
+ margin-top:20px;
+ font-size:16px;
+ font-weight:700;
+ text-align:justify;
+}
+
+/* OTP MODAL */
+#otpModal .modal{
+ height:200px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+/* Make Desserts clickable like normal links ⭐*/
+.dropbtn{
+  display:inline-block;
+  padding:0;     /* Remove default button spacing */
+  border:none;
+  background:none;
+  font-size: 20px;
+}
+
+/* Dropdown base */
+.dropdown{
+  position:relative;
+   
+}
+
+ 
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  background:#F8EBEB;
+  border:1px solid #710125;
+  padding:10px 20px;
+  margin-top:10px;
+  min-width:200px;
+}
+.dropdown-menu li{
+  padding:5px;
+}
+.dropdown-menu.show-menu{
+  display:block;
+}
+.dropdown-menu ul li a:hover 
+ {
+ color: #D72D52;
+}
+a .dropbtn:hover
+{
+  color: #D72D52;
+}
+ .header-actions{
+ display:flex;
+ gap:30px;
+ margin-top: 60px; 
+}
+button{
+  
+ border:1px solid #710125;
+ border-radius:20px;
+ color: #710125;
+ padding:5px 15px;
+ background:white;
+ font-weight:700;
+ cursor:pointer;
+}
+.search-bar{
+    margin-right: 20px;;
+  display:flex;
+  align-items:center;
+  border:2px solid #710125;
+  border-radius:25px;
+  padding:4px 10px;
+  background:white;
+  width: 190px;
+ 
+}
+
+.search-bar input{
+  border:none;
+  outline:none;
+  font-size:18px;
+  flex:1;
+  font-weight:700;
+  color:#710125;
+  width: 130px;
+}
+
+.search-bar input::placeholder{
+  color:#a47485; /* soft pinkish placeholder */
+}
+
+.search-btn{
+  background:none;
+  border:none;
+  padding:0;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+}
+
+.search-btn svg{
+  width:22px;
+  height:22px;
+  stroke:#710125;
+  fill:none;
+}
+ 
+#otpModal .modal{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ---------- FOOTER ---------- */
+
+/* ===========================
+   FOOTER CONTAINER + WAVE
+=========================== */
+.footer-wrapper{
+  background:#FFCCCC;
+  padding-top:0;     /* remove gap */
+  position:relative;
+   box-shadow:0px -5px 8px rgba(0,0,0,0.25);   /* 👈 shadow at top */
+}
+
+/* ===========================
+   QUICK LINKS TITLE BAR
+=========================== */
+.footer-title-strip{
+  width:100%;
+  background:#F8EBEB;
+  padding:2px 0;
+  text-align:center;
+  color:#710125;
+  font-family:"Inknut Antiqua";
+  font-size:22px;
+  font-weight:800;
+  text-decoration:underline;
+  position:relative;
+ 
+}
+.footer-wave{
+  width:100%;
+  height:50px;                    /* adjust if needed */
+  background:url("ft1.png") repeat-x;
+  background-size:contain;        /* smooth, no stretch */
+  background-position:top center;
+}
+
+/* ===========================
+   CONTENT
+=========================== */
+.footer-content{
+  max-width:1250px;
+  padding: 15px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:stretch;
+   border-top:2px solid transparent;
+  flex-wrap:nowrap;
+  gap:5px;
+   
+}
+ 
+/* VERTICAL LINES */
+.footer-column{
+  padding:0 60px;
+  border-right:2px solid #710125;
+  flex:1;
+}
+
+.footer-column:last-child{
+  border-right:none;
+}
+
+/* LOGO COLUMN */
+.footer-logo{
+  text-align:center;
+  width:230px;
+}
+.footer-logo img{
+  width:185px;
+  display:block;
+  margin:auto;
+  margin-top: 30px;
+  text-align: left;
+padding-right: 10px;
+}
+ 
+/* LINKS */
+.footer-links{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  color:#710125;
+  font-size:20px;
+  font-weight:700;
+}
+.footer-links a{
+  text-decoration:none;
+  color:#710125;
+}
+
+/* CONTACT COLUMN */
+.footer-contact{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  color:#710125;
+  font-size:20px;
+  font-weight:700;
+}
+
+.footer-contact span{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* FIXED ICON SIZES */
+.footer-contact img{
+  width:24px;
+}
+
+.footer-icons{
+  display:flex;
+  gap:15px;
+}
+.footer-icons img{
+  width:34px;
+  height:34px;
+  cursor:pointer;
+}
+
+/* COPYRIGHT STRIP */
+.footer-bottom{
+  background:white;
+  text-align:center;
+  padding:10px 0;
+  font-weight:700;
+  font-size:16px;
+  color: black;
+}
+.fhero{
+  width:95%;
+  height:500px;                         /* matches your design */
+  background:url('footerhero.png') center/cover no-repeat;
+  display:flex;
+  justify-content:flex-end;             /* push button to right */
+  align-items:center;                   /* vertically center */
+   margin-left: 50px;;             
+  padding:40px;   /* space from edge */
+}
+
+.order-btn{
+  background:#D72D52;
+  border:1px solid #000;
+  padding:10px 25px;
+  width:345px ;
+  position:relative;
+  left:27px;
+  height: 70px;
+  border-radius:20px;
+  color:#fff;
+  font-family:'Inria Sans',sans-serif;
+  font-size:24px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* Optional hover */
+.order-btn:hover{
+  color: #D72D52;
+  background-color: #fff;
+}
+/* ===========================
+   RESPONSIVE FIX
+=========================== */
+@media(max-width:950px){
+  .footer-content{
+    flex-wrap:wrap;
+    justify-content:center;
+    text-align:center;
+  }
+  .footer-column{
+    border-right:none;
+    border-bottom:2px solid #710125;
+    padding-bottom:20px;
+    margin-bottom:20px;
+  }
+  .footer-column:last-child{
+    border-bottom:none;
+  }
+}
+ 
+
+/*body*/
+
+/* MAIN GRID */
+.desserts-wrapper{
+   
+  width:90%;
+  max-width:1300px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+  gap:40px;
+  justify-items:center;
+}
+
+/* CARD */
+.card
+{
+ 
+  width:300px;
+  background:#F8EBEB;
+  border:1px solid #000;
+  border-radius:15px;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+/* IMAGE */
+.card img{
+  width:100%;
+  height:275px;
+  object-fit:cover;
+  border-radius:15px;
+  transition:0.3s ease;
+}
+
+/* TEXT */
+.card h3{
+  font-size:24px;
+  font-weight:700;
+  text-align:center;
+  color:#710125;
+}
+
+.card .price{
+  font-size:22px;
+  font-weight:700;
+  color:#000;
+}
+
+/* BUTTON */
+.card button{
+  background:#D72D52;
+  border:1px solid #000;
+  border-radius:15px;
+  padding:10px 20px;
+  font-size:20px;
+  font-weight:700;
+  color:white;
+  cursor:pointer;
+  margin-top:auto;
+}
+
+.card button:hover{
+  opacity:0.85;
+}
+
+ 
+</style>
+</head>
+
+<body>
+<header>
+ <div class="header-row">
+   <div class="logo-block">
+     <a href="1.first.html"><img src="logo.png"></a>
+     <div class="logo-title">The Dessert House</div>
+   </div>
+   <nav>
+     <ul>
+      <a href="1.about us.html"><li>About Us</li></a>
+       <li class="dropdown">
+      <a href="#"><button class="dropbtn">Desserts</button></a>
+      <ul class="dropdown-menu">
+       <li><a href="1.all dessert.html">All Desserts</a></li>
+        <li><a href="1.pastry.html">Pastry</a></li>
+        <li><a href="1.brown.html">Brownies</a></li>
+        <li><a href="1.tart.html">Tart</a></li>
+        <li><a href="1.teacake.html">Tea Cake</a></li>
+        <li><a href="1.cupcake.html">Cup Cake</a></li>
+        <li><a href="1.jarcake.html">Jar Cake</a></li>
+        <li><a href="1.combo.html">Combos</a></li>
+      </ul>
+    </li>
+       <a href="1.contact.html"><li>Contact</li></a>
+     </ul>
+   </nav>
+   <div class="header-actions">
+     <div class="search-bar">
+  <input type="text" placeholder="Search">
+  <button class="search-btn">
+    <svg viewBox="0 0 24 24">
+      <circle cx="10" cy="10" r="7" stroke-width="3"></circle>
+      <line x1="15" y1="15" x2="22" y2="22" stroke-width="3"></line>
+    </svg>
+  </button>
+</div>
+ <!-- ✅ LOGIN BUTTON -->
+     <button id="openModal">Login/Sign up</button>
+   </div>
+ </div>
+<!-- ================= LOGIN MODAL ================= -->
+<div class="modal-overlay" id="loginModal">
+ <div class="modal">
+  <div class="close" id="closeModal">✕</div>
+
+  <h2>Login / Sign Up</h2>
+
+  <div class="input-box">
+   <input type="tel" id="loginInput" placeholder="Enter Mobile Number">
+  </div>
+
+  <a href="#" id="toggleLink" class="toggle-link">With Email</a>
+
+  <button class="otp-btn" id="otpBtn">Get OTP →</button>
+
+  <p class="terms">
+   By continuing I agree to The Dessert House’s
+   Terms and Conditions and Privacy Policy.
+  </p>
+ </div>
+</div>
+
+<!-- ================= OTP SUCCESS MODAL ================= -->
+<div class="modal-overlay" id="otpModal">
+ <div class="modal">
+  <h2>Success</h2>
+  <p style="margin-top:15px;font-size:20px;font-weight:700">
+   OTP message sent successfully
+  </p>
+ </div>
+</div>
+
+</header>
+<div class="desserts-wrapper">
+
+   <!-- ROW 7 -->
+  <div class="card">
+    <img src="dr19.png" data-hover="dr19h.png">
+    <h3>Set of Six Assorted Brownie</h3>
+    <div class="price">Rs. 99/-</div>
+     <a href="1.orderonline.html"><button>Order Online</button></a>
+  </div>
+
+  <div class="card">
+    <img src="dr20.png" data-hover="dr20h.png">
+    <h3>Set of Six Assorted Pastries</h3>
+    <div class="price">Rs. 99/-</div>
+     <a href="1.orderonline.html"><button>Order Online</button></a>
+  </div>
+
+  <div class="card">
+    <img src="dr21.png" data-hover="dr21h.png">
+    <h3>Set of Six Multi Flavored Cupcakes</h3>
+    <div class="price">Rs. 99/-</div>
+     <a href="1.orderonline.html"><button>Order Online</button></a>
+  </div>
+
+
+  <!-- ROW 7 -->
+  <div class="card">
+    <img src="dr19.png" data-hover="dr19h.png">
+    <h3>Set of Six Assorted Brownie</h3>
+    <div class="price">Rs. 99/-</div>
+     <a href="1.orderonline.html"><button>Order Online</button></a>
+  </div>
+
+  <div class="card">
+    <img src="dr20.png" data-hover="dr20h.png">
+    <h3>Set of Six Assorted Pastries</h3>
+    <div class="price">Rs. 99/-</div>
+     <a href="1.orderonline.html"><button>Order Online</button></a>
+  </div>
+
+  <div class="card">
+    <img src="dr21.png" data-hover="dr21h.png">
+    <h3>Set of Six Multi Flavored Cupcakes</h3>
+    <div class="price">Rs. 99/-</div>
+     <a href="1.orderonline.html"><button>Order Online</button></a>
+  </div>
+
+</div>
+<!-----Footer Section ---->
+<div class="footer-wrapper">
+
+
+  <div class="footer-title-strip">Quick links</div>
+<div class="footer-wave"></div>
+  <div class="footer-content">
+
+    <!-- COLUMN 1 LOGO -->
+    <div class="footer-column footer-logo">
+      <a href="1.first.html"><img src="flogo.png" alt="Logo"></a>
+      
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div class="footer-column footer-links">
+      <a href="1.about us.html">About Us</a>
+      <a href="1.all dessert.html">Desserts</a>
+      <a href="1.contact.html">Contact</a>
+      <a href="1.blogs.html">Blogs</a>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div class="footer-column footer-links">
+      <a href="1.faq.html">FAQ</a>
+      <a href="1.privacy policy.html">Privacy Policy</a>
+      <a href="1.terms and conditions.html">Terms and Conditions</a>
+      <a href="1.refund policy.html">Refund Policy</a>
+    </div>
+
+ 
+   <!-- COLUMN 4 CONTACT -->
+<div class="footer-column footer-contact">
+  <span><i class="fa-solid fa-phone"></i> +91 987 654 3210</span>
+  <span><i class="fa-solid fa-envelope"></i> Contact@thedesserthouse.in</span>
+
+  <div class="footer-icons">
+ <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/YouTube_icon_%282013-2017%29.png" alt="YouTube">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="Facebook">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram">
+</div>
+
+</div>
+ </div>
+
+  <div class="footer-bottom">
+    2024 @thedesserthouse.in
+  </div>
+<!-- IMAGE HOVER SCRIPT -->
+<script>
+  /* LOGIN MODAL */
+/* LOGIN + OTP LOGIC (ONLY ADDITION) */
+const loginModal = document.getElementById("loginModal");
+const otpModal = document.getElementById("otpModal");
+
+const openBtn = document.getElementById("openModal");
+const closeBtn = document.getElementById("closeModal");
+const otpBtn = document.getElementById("otpBtn");
+
+const input = document.getElementById("loginInput");
+const toggleLink = document.getElementById("toggleLink");
+
+let isMobile = true;
+
+openBtn.onclick = () => loginModal.style.display = "flex";
+closeBtn.onclick = () => loginModal.style.display = "none";
+
+toggleLink.onclick = (e) => {
+ e.preventDefault();
+ if(isMobile){
+  input.type = "email";
+  input.placeholder = "Enter Email ID";
+  toggleLink.textContent = "With Mobile";
+ }else{
+  input.type = "tel";
+  input.placeholder = "Enter Mobile Number";
+  toggleLink.textContent = "With Email";
+ }
+ isMobile = !isMobile;
+};
+
+otpBtn.onclick = () => {
+ loginModal.style.display = "none";
+ otpModal.style.display = "flex";
+ setTimeout(() => {
+  window.location.href = "1.about us.html";
+ }, 2500);
+};
+document.querySelectorAll('.card img').forEach(img => {
+  const original = img.src;
+  const hover = img.dataset.hover;
+
+  img.addEventListener('mouseenter', () => {
+    img.src = hover;
+  });
+
+  img.addEventListener('mouseleave', () => {
+    img.src = original;
+  });
+});
+/* ===== FIX FOR DESSERT DROPDOWN ONLY ===== */
+const dropBtn = document.querySelector(".dropbtn");
+const dropMenu = document.querySelector(".dropdown-menu");
+
+dropBtn.addEventListener("click", function (e) {
+  e.preventDefault();           // stop page jump
+  dropMenu.classList.toggle("show-menu");
+});
+
+/* close dropdown when clicking outside */
+document.addEventListener("click", function (e) {
+  if (!e.target.closest(".dropdown")) {
+    dropMenu.classList.remove("show-menu");
+  }
+});
+  
+</script>
+
+</body>
+</html>

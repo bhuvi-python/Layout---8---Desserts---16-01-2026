@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dessert House – Order Online</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inria+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Inria Sans',sans-serif;
+}
+
+body{
+  margin:0;
+  background:#fff;
+}
+
+/* ================= MAIN SECTION ================= */
+.main-wrapper{
+  max-width:1280px;
+  margin:auto;
+  padding:30px 20px;
+}
+
+.order-title{
+  text-align:center;
+  color:#710125;
+  font-size:28px;
+  font-weight:700;
+}
+
+.note{
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
+  margin:10px 0 25px;
+}
+
+.order-container{
+  display:flex;
+  gap:50px;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+/* LEFT IMAGE */
+.shop-image{
+  width:500px;
+  max-width:100%;
+}
+.shop-image img{
+  width:100%;
+}
+
+/* DIVIDER */
+.divider{
+  width:1px;
+  height:500px;
+  background:#000;
+}
+
+/* RIGHT FORM */
+.form-box{
+  width:620px;
+  max-width:100%;
+}
+
+/* TOGGLE BUTTONS */
+.toggle-btns{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  margin-bottom:20px;
+}
+
+.toggle-btns button{
+  padding:10px 25px;
+  border-radius:15px;
+  font-weight:700;
+  cursor:pointer;
+  border:1px solid #000;
+  background:#fff;
+  color:#710125;
+}
+
+.toggle-btns button.active{
+  background:#FFCCCC;
+}
+
+/* FORM */
+.form-row{
+  display:flex;
+  gap:21px;
+  margin-bottom:15px;
+  flex-wrap:wrap;
+}
+
+.form-group{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+label{
+  font-size:20px;
+  font-weight:700;
+}
+
+input,textarea{
+  border:1px solid #000;
+  border-radius:10px;
+  padding:10px;
+  font-size:16px;
+}
+
+textarea{
+  height:130px;
+  resize:none;
+}
+
+.submit-btn{
+  margin:auto;
+  display:block;
+  background:#D72D52;
+  color:#fff;
+  padding:10px 30px;
+  border-radius:15px;
+  border:1px solid #000;
+  font-size:20px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:30px;
+}
+
+/* MAP */
+.map-section{
+  max-width:912px;
+  margin:50px auto;
+}
+
+.map-section img{
+  width:100%;
+  height:200px;
+}
+
+.address{
+  font-size:18px;
+  line-height:1.6;
+  margin-top:20px;
+}
+
+/* ================= MODAL ================= */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.modal-box{
+  background:#F8EBEB;
+  border-radius:25px;
+  padding:50px 40px;
+  width:90%;
+  max-width:900px;
+  text-align:center;
+}
+
+.modal-box h2{
+  font-size:32px;
+  color:#710125;
+  margin-bottom:10px;
+}
+
+.modal-box p{
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:30px;
+}
+
+.modal-close{
+  background:#D72D52;
+  color:#fff;
+  border:1px solid #000;
+  border-radius:15px;
+  padding:10px 25px;
+  font-size:20px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .divider{display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+
+  <h2 class="order-title">Order Online</h2>
+  <p class="note">
+    <b style="color:#D72D52">Note:</b> Delivery within the limit of 5 Kms Only.<br>
+    Pick Up will be initiated through SMS once your order gets ready.
+  </p>
+
+  <div class="order-container">
+
+    <div class="shop-image">
+      <img src="about us1.png" alt="Dessert Shop">
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="form-box">
+
+      <!-- TOGGLE -->
+      <div class="toggle-btns">
+        <button id="deliveryBtn" class="active" onclick="setDelivery()">Delivery</button>
+        <button id="pickupBtn" onclick="setPickup()">Pick Up</button>
+      </div>
+
+      <!-- FORM -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Name <span style="color:red">*</span></label>
+          <input>
+        </div>
+        <div class="form-group">
+          <label>Mobile No <span style="color:red">*</span></label>
+          <input>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email ID <span style="color:red">*</span></label>
+          <input>
+        </div>
+        <div class="form-group">
+          <label>City <span style="color:red">*</span></label>
+          <input>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Product Name <span style="color:red">*</span></label>
+          <input>
+        </div>
+        <div class="form-group">
+          <label>Quantity <span style="color:red">*</span></label>
+          <input>
+        </div>
+      </div>
+
+      <!-- DYNAMIC LABEL -->
+      <div class="form-group">
+        <label id="addressLabel">Delivery Address <span style="color:red">*</span></label>
+        <input>
+      </div>
+
+      <div class="form-group">
+        <label>Message <span style="color:red">*</span></label>
+        <textarea></textarea>
+      </div>
+
+      <button class="submit-btn">Submit</button>
+
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="map-section">
+    <img src="cmap.png" alt="Map">
+    <div class="address">
+      <b style="color:#710125;font-size:30px;">The Dessert House</b><br>
+      <b style="color:red;">Registered Address:</b><br>
+      No. 123, Karaikudi, Tamil Nadu, India.<br><br>
+
+      <b style="color:red;">Branches:</b><br>
+      Sivagangai, Pudukottai, Madurai, Tiruchirapalli, Thanjavur,
+      Tirunelveli, Vilupuram, Chennai, Coimbatore.<br><br>
+
+      <b style="color:red;">Contact Details:</b><br>
+      +91 987 654 3210<br>
+      <b style="color:blue">contact@thedesserthouse.in</b>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= SUCCESS MODAL ================= -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <h2>Thanks for your Approach</h2>
+    <p>
+      Your Request has been submitted successfully.<br>
+      Our Team will contact you soon.
+    </p>
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<!-- ================= JS ================= -->
+<script>
+function setPickup(){
+  pickupBtn.classList.add("active");
+  deliveryBtn.classList.remove("active");
+  addressLabel.innerHTML = 'Pick Up Branch Name <span style="color:red">*</span>';
+}
+
+function setDelivery(){
+  deliveryBtn.classList.add("active");
+  pickupBtn.classList.remove("active");
+  addressLabel.innerHTML = 'Delivery Address <span style="color:red">*</span>';
+}
+
+/* SUBMIT → MODAL */
+document.querySelector(".submit-btn").addEventListener("click", function(e){
+  e.preventDefault();
+  successModal.style.display = "flex";
+});
+
+/* CLOSE MODAL */
+function closeModal(){
+  successModal.style.display = "none";
+}
+</script>
+
+</body>
+</html>

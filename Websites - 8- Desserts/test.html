@@ -1,0 +1,213 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Dessert House</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@700;800&family=Inria+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inria Sans',sans-serif;}
+body{background:#fff;color:#710125}
+
+/* ---------- HEADER ---------- */
+header{
+ width:100%;
+ background:#FFCCCC;
+ padding:10px 30px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0px 5px 4px rgba(0,0,0,0.25);
+}
+.header-row{
+ width:100%;
+ max-width:1300px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo-block{text-align:center;line-height:1}
+.logo-block img{width:120px;margin-bottom:-18px}
+.logo-title{font-family:'Inknut Antiqua';font-size:22px;font-weight:800}
+
+/* NAV */
+nav ul{list-style:none;display:flex;gap:60px}
+nav a{text-decoration:none;color:#710125;font-size:20px;font-weight:700}
+
+/* LOGIN BUTTON */
+button{
+ border:1px solid #710125;
+ border-radius:20px;
+ background:white;
+ padding:6px 18px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+/* HERO */
+.hero{
+ width:95%;
+ height:450px;
+ margin:40px auto;
+ background:#F8EBEB;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:32px;
+ font-weight:700;
+}
+
+/* ---------- MODALS ---------- */
+.modal-overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,0.4);
+ display:none;
+ justify-content:center;
+ align-items:center;
+ z-index:1000;
+}
+.modal{
+ width:350px;
+ height:450px;
+ background:#fff;
+ border-radius:20px;
+ padding:25px;
+ position:relative;
+}
+.close{
+ position:absolute;
+ top:15px;
+ right:20px;
+ cursor:pointer;
+ color:#D72D52;
+}
+.modal h2{font-size:32px;margin-bottom:25px}
+.input-box input{
+ width:100%;
+ height:40px;
+ border:none;
+ background:#eaeaea;
+ border-radius:10px;
+ padding:0 14px;
+ font-size:18px;
+ font-weight:700;
+}
+.toggle-link{
+ display:block;
+ text-align:right;
+ margin-top:10px;
+ font-size:18px;
+ font-weight:700;
+ color:#0004ff;
+ text-decoration:underline;
+ cursor:pointer;
+}
+.otp-btn{
+ width:100%;
+ margin-top:25px;
+ height:40px;
+ background:#ffcccc;
+ border:none;
+ border-radius:10px;
+ font-size:20px;
+ font-weight:700;
+ cursor:pointer;
+}
+.terms{
+ margin-top:20px;
+ font-size:16px;
+ font-weight:700;
+ text-align:justify;
+}
+
+/* OTP MODAL */
+#otpModal .modal{
+ height:200px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+ nav ul{gap:25px}
+ .modal{width:90%;height:auto}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+ <div class="header-row">
+  <div class="logo-block">
+   <img src="logo.png">
+   <div class="logo-title">The Dessert House</div>
+  </div>
+
+  <nav>
+   <ul>
+    <li><a href="1.about.html">About Us</a></li>
+    <li><a href="1.contact.html">Contact</a></li>
+   </ul>
+  </nav>
+
+  <!-- ✅ LOGIN BUTTON -->
+  <button id="openModal">Login / Sign Up</button>
+ </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">Welcome to The Dessert House</div>
+
+ 
+
+<script>
+/* LOGIN + OTP LOGIC (ONLY ADDITION) */
+const loginModal = document.getElementById("loginModal");
+const otpModal = document.getElementById("otpModal");
+
+const openBtn = document.getElementById("openModal");
+const closeBtn = document.getElementById("closeModal");
+const otpBtn = document.getElementById("otpBtn");
+
+const input = document.getElementById("loginInput");
+const toggleLink = document.getElementById("toggleLink");
+
+let isMobile = true;
+
+openBtn.onclick = () => loginModal.style.display = "flex";
+closeBtn.onclick = () => loginModal.style.display = "none";
+
+toggleLink.onclick = (e) => {
+ e.preventDefault();
+ if(isMobile){
+  input.type = "email";
+  input.placeholder = "Enter Email ID";
+  toggleLink.textContent = "With Mobile";
+ }else{
+  input.type = "tel";
+  input.placeholder = "Enter Mobile Number";
+  toggleLink.textContent = "With Email";
+ }
+ isMobile = !isMobile;
+};
+
+otpBtn.onclick = () => {
+ loginModal.style.display = "none";
+ otpModal.style.display = "flex";
+ setTimeout(() => {
+  window.location.href = "1.about.html";
+ }, 2500);
+};
+</script>
+
+</body>
+</html>
